@@ -3,6 +3,15 @@ name: Chimera V5 NSE qtaguid build
 on:
   push:
     branches: [miui-a10-nse-qtaguid]
+    paths:
+      - 'arch/**'
+      - 'net/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+      - 'KernelSU'
+      - 'release.sh'
+      - 'compile.sh'
+      - 'Makefile'
   workflow_dispatch:
 
 permissions:
@@ -128,7 +137,7 @@ jobs:
           UPSTREAM_COMMIT: 535026c1a9afe26fce75c66ece3a142d5e0df7bd
           KSU_COMMIT: 6803643e19e2e6e8287f96461aabb93bdd6c47fa
           ANYKERNEL_COMMIT: aaaf75fb80793f9cc341e3f64d1c52d2364b7a1c
-          CLANG_TAG: 06092026
+          CLANG_TAG: "06092026"
         run: |
           set -euo pipefail
           python3 scripts/qtaguid_validate.py

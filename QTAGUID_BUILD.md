@@ -22,3 +22,7 @@ The existing BPF/eBPF settings are kept enabled (CONFIG_BPF, CONFIG_BPF_SYSCALL,
 The build validates packaging and static kernel contents. It cannot prove MIUI runtime counters work until the kernel is independently tested on a device; this workflow does not flash or modify any device.
 
 The CI validator compares resolved upstream and final configurations: only OWNER y-to-n and QTAGUID n-to-y may differ. It parses the packaged arm64 Image and appended DTBs, verifies NSE system/vendor paths, GPU 805 MHz, and compares installer files to the pinned AnyKernel checkout. It saves final.config separately because this source embeds a static stock defconfig in /proc/config.gz for beryllium.
+
+Installer validation compares packaged files byte-for-byte with pinned AnyKernel3. Its update-binary and tools are tracked as mode 0644 upstream; the recovery entry point sets busybox to 0755 and then tools/bin recursively before invoking the installer. The validator checks this initialization sequence rather than requiring non-upstream ZIP permissions.
+
+The first Actions run compiled and packaged successfully. Its validation incorrectly required pre-set execute bits in the ZIP; that validator-only issue is corrected without changing kernel source or the installer. Existing upstream compiler/PGO warnings remain visible in the build log, including profile hash mismatches and LZ4 stack-frame warnings. Static success does not establish boot/runtime safety.

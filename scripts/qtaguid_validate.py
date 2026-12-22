@@ -125,8 +125,16 @@ with zipfile.ZipFile(zip_path) as z:
                 "META-INF/com/google/android/update-binary",
                 "META-INF/com/google/android/updater-script", "Image.gz-dtb"]
     check(all(n in files for n in required), "Incomplete recovery installer")
-    for n in ("tools/busybox", "tools/magiskboot", "META-INF/com/google/android/update-binary"):
-        check((z.getinfo(n).external_attr >> 16) & 0o111, "ZIP execute bit missing: " + n)
+    # Upstream tracks the recovery entry point and tools as mode 0644.
+    # Recovery launches update-binary; it makes busybox/tools executable itself.
+    updater = z.read("META-INF/com/google/android/update-binary").decode()
+    check(updater.startswith("#!/sbin/sh"), "Wrong recovery entry point")
+    busybox_assignment = updater.index("BB=$AKHOME/tools/busybox;")
+    busybox_chmod = updater.index("chmod 755 $BB;", busybox_assignment)
+    tools_chmod = updater.index("$BB chmod -R 755 tools bin;", busybox_chmod)
+    busybox_use = updater.index("$BB --install -s bin;", tools_chmod)
+    check(busybox_assignment < busybox_chmod < tools_chmod < busybox_use,
+          "AnyKernel tool permissions are not prepared before execution")
     ak = z.read("anykernel.sh").decode()
     for text in ("do.devicecheck=1", "device.name1=beryllium",
                  "block=/dev/block/bootdevice/by-name/boot;", "is_slot_device=0;", "write_boot;"):
