@@ -5,7 +5,7 @@ This branch preserves the running Poco F1 kernel's source release and restores t
 ## Pinned inputs
 
 - Kernel source: xMikkkaa/chimera_kernel_beryllium, tag V5-PGO-Thin-LTO, commit 535026c1a9afe26fce75c66ece3a142d5e0df7bd. The tag's Image.gz-dtb was byte-identical to the running boot image and the local official Chimera-V5-NSE-OC805.zip payload.
-- KernelSU submodule: ReSukiSU/ReSukiSU, commit 6803643e19e2e6e8287f96461aabb93bdd6c47fa; pinned so the build does not silently move KSU.
+- KernelSU submodule: Baka-SU/BakaSU, commit 61e2ce83055e015e97e1e0f5b303b060b6c6a01f; pinned so the build does not silently move KSU. This is the KSU commit selected to match the active kernel's BakaSU generation and version code.
 - Toolchain: Neutron Clang catalogue tag 06092026 (Clang 24.0.0git), downloaded directly as the 06092026 archive and checked against SHA-256 531083928c8e37f6b31e324dbfd0b5a8323f989b1c57ff2c1368b889b5b1bd30. The workflow uses the GitHub-hosted ubuntu-24.04 runner; an upstream Actions run installed this same Clang build on that runner version.
 - Installer: xMikkkaa/AnyKernel3 commit aaaf75fb80793f9cc341e3f64d1c52d2364b7a1c, the Beryllium installer used by the upstream build. It checks beryllium and writes the boot partition via /dev/block/bootdevice/by-name/boot.
 

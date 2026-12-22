@@ -33,7 +33,7 @@ jobs:
         shell: bash
         env:
           UPSTREAM_COMMIT: 535026c1a9afe26fce75c66ece3a142d5e0df7bd
-          KSU_COMMIT: 6803643e19e2e6e8287f96461aabb93bdd6c47fa
+          KSU_COMMIT: 61e2ce83055e015e97e1e0f5b303b060b6c6a01f
         run: |
           set -euo pipefail
           git merge-base --is-ancestor "$UPSTREAM_COMMIT" HEAD
@@ -135,7 +135,7 @@ jobs:
         env:
           UPSTREAM_TAG: V5-PGO-Thin-LTO
           UPSTREAM_COMMIT: 535026c1a9afe26fce75c66ece3a142d5e0df7bd
-          KSU_COMMIT: 6803643e19e2e6e8287f96461aabb93bdd6c47fa
+          KSU_COMMIT: 61e2ce83055e015e97e1e0f5b303b060b6c6a01f
           ANYKERNEL_COMMIT: aaaf75fb80793f9cc341e3f64d1c52d2364b7a1c
           CLANG_TAG: "06092026"
         run: |
